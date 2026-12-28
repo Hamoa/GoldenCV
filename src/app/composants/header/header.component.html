@@ -1,0 +1,310 @@
+<header>
+  <app-logo (clicked)="goToHome()"></app-logo>
+
+  <!-- Menu burger pour mobile -->
+  <button
+    class="burger-menu"
+    (click)="toggleMobileMenu()"
+    [class.active]="isMobileMenuOpen"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Navigation centrale -->
+  <nav class="nav-center" [class.mobile-open]="isMobileMenuOpen">
+    <div *ngIf="currentPage == 'home'" class="nav-links">
+      <button class="btn" (click)="scrollToSection('how-it-works')">
+        Comment ça marche ?
+      </button>
+      <button class="btn" (click)="scrollToSection('models')">Modèles</button>
+      <button class="btn" (click)="goToSimulator()">Outils</button>
+      <button class="btn" (click)="scrollToSection('contact')">
+        Contactez-nous
+      </button>
+    </div>
+
+    <!-- Actions mobile uniquement -->
+    <div class="mobile-actions">
+      <div class="mobile-profile-header" [hidden]="routeName != 'cv-wizard'">
+        <div class="mobile-profile-avatar">
+          <img *ngIf="userAvatar" [src]="userAvatar" alt="Profile" />
+          <span *ngIf="!userAvatar" class="avatar-letter">{{
+            getUserInitial()
+          }}</span>
+        </div>
+        <div class="mobile-profile-info">
+          <p class="mobile-profile-name">{{ userName }}</p>
+          <p class="mobile-profile-email">{{ userEmail }}</p>
+        </div>
+      </div>
+
+      <div class="profile-menu-mobile" [hidden]="routeName != 'cv-wizard'">
+        <button class="profile-option" (click)="navigateToProfile()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle
+              cx="12"
+              cy="7"
+              r="4"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+          </svg>
+          <span>Mon Profile</span>
+        </button>
+        <button class="profile-option logout" (click)="logout()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <polyline
+              points="16 17 21 12 16 7"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <line
+              x1="21"
+              y1="12"
+              x2="9"
+              y2="12"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+
+      <div class="language-selector" (clickOutside)="closeLanguageMenu()">
+        <button class="language-btn" (click)="toggleLanguageMenu()">
+          <span class="flag-icon">{{ getCurrentFlag() }}</span>
+          <span class="language-label">{{ currentLanguage }}</span>
+          <svg
+            class="chevron"
+            [class.open]="isLanguageMenuOpen"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path
+              d="M19 9l-7 7-7-7"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+        <div class="language-dropdown" *ngIf="isLanguageMenuOpen">
+          <button
+            class="language-option"
+            *ngFor="let lang of languages"
+            [class.active]="currentLanguage === lang.code"
+            (click)="changeLanguage(lang.code)"
+          >
+            <span class="flag-icon">{{ lang.flag }}</span>
+            <span>{{ lang.name }}</span>
+            <svg
+              *ngIf="currentLanguage === lang.code"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M5 13l4 4L19 7"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth">
+        <app-app-button
+          *ngIf="currentPage == 'login'"
+          [label]="'Créer un compte'"
+          [width]="'100%'"
+          [height]="'40px'"
+          [radius]="'8px'"
+          (clicked)="navigateToRegister()"
+        ></app-app-button>
+        <app-app-button
+          *ngIf="currentPage == 'home' || currentPage == 'register'"
+          [label]="'HEADER.LOGIN' | translate"
+          [width]="'100%'"
+          [height]="'40px'"
+          [radius]="'8px'"
+          (clicked)="navigateToLogin()"
+        ></app-app-button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Actions desktop -->
+  <div class="header-right">
+    <div class="language-selector" (clickOutside)="closeLanguageMenu()">
+      <button class="language-btn" (click)="toggleLanguageMenu()">
+        <span class="flag-icon">{{ getCurrentFlag() }}</span>
+        <span class="language-label">{{ currentLanguage }}</span>
+        <svg
+          class="chevron"
+          [class.open]="isLanguageMenuOpen"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M19 9l-7 7-7-7"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+      <div class="language-dropdown" *ngIf="isLanguageMenuOpen">
+        <button
+          class="language-option"
+          *ngFor="let lang of languages"
+          [class.active]="currentLanguage === lang.code"
+          (click)="changeLanguage(lang.code)"
+        >
+          <span class="flag-icon">{{ lang.flag }}</span>
+          <span>{{ lang.name }}</span>
+          <svg
+            *ngIf="currentLanguage === lang.code"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path
+              d="M5 13l4 4L19 7"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="auth">
+      <app-app-button
+        *ngIf="currentPage == 'login'"
+        [label]="'HEADER.REGISTER' | translate"
+        [width]="'200px'"
+        [height]="'40px'"
+        [radius]="'8px'"
+        (clicked)="navigateToRegister()"
+      ></app-app-button>
+      <app-app-button
+        *ngIf="currentPage == 'home' || currentPage == 'register'"
+        [label]="'HEADER.LOGIN' | translate"
+        [width]="'200px'"
+        [height]="'40px'"
+        [radius]="'8px'"
+        (clicked)="navigateToLogin()"
+      ></app-app-button>
+    </div>
+
+    <div
+      class="profile-container"
+      [hidden]="routeName != 'cv-wizard'"
+      (clickOutside)="closeProfileMenu()"
+    >
+      <button class="profile-avatar" (click)="toggleProfileMenu()">
+        <img *ngIf="userAvatar" [src]="userAvatar" alt="Profile" />
+        <span *ngIf="!userAvatar" class="avatar-letter">{{
+          getUserInitial()
+        }}</span>
+      </button>
+      <div class="profile-dropdown" *ngIf="isProfileMenuOpen">
+        <div class="profile-header">
+          <div class="profile-avatar-large">
+            <img *ngIf="userAvatar" [src]="userAvatar" alt="Profile" />
+            <span *ngIf="!userAvatar" class="avatar-letter">{{
+              getUserInitial()
+            }}</span>
+          </div>
+          <div class="profile-info">
+            <p class="profile-name">{{ userName }}</p>
+            <p class="profile-email">{{ userEmail }}</p>
+          </div>
+        </div>
+        <div class="profile-divider"></div>
+        <button class="profile-option" (click)="navigateToProfile()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle
+              cx="12"
+              cy="7"
+              r="4"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+          </svg>
+          <span>Mon Profile</span>
+        </button>
+        <button class="profile-option logout" (click)="logout()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <polyline
+              points="16 17 21 12 16 7"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <line
+              x1="21"
+              y1="12"
+              x2="9"
+              y2="12"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

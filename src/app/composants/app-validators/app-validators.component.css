@@ -1,0 +1,83 @@
+.tooltip {
+  display: inline-block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  background: white;
+  color: #d9534f;
+  border: 1px solid #d9534f;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  width: auto;
+  max-width: 300px;
+  white-space: nowrap;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(217, 83, 79, 0.15);
+
+  /* Animation CSS pure (pas besoin d'Angular animations) */
+  animation: tooltipFadeIn 0.3s ease-out;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Flèche extérieure (rouge) */
+.tooltip::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 20px;
+  border-width: 8px;
+  border-style: solid;
+  border-color: transparent transparent #d9534f transparent;
+}
+
+/* Flèche intérieure (blanche) */
+.tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 22px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent white transparent;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tooltip {
+    font-size: 13px;
+    padding: 8px 12px;
+    max-width: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tooltip {
+    font-size: 12px;
+    padding: 6px 10px;
+    max-width: 200px;
+  }
+
+  .tooltip::before {
+    left: 15px;
+    border-width: 6px;
+  }
+
+  .tooltip::after {
+    left: 17px;
+    border-width: 5px;
+  }
+}

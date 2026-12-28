@@ -1,0 +1,34 @@
+mutation CreateUser @auth(level: USER) {
+  user_insert(data: {
+    firstName: "John",
+    lastName: "Doe",
+    email: "john.doe@example.com",
+    createdAt_expr: "request.time"
+  })
+}
+
+query GetMyProjects @auth(level: USER) {
+  projects(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    title
+    description
+  }
+}
+
+mutation UpdateJobPosting($id: UUID!, $description: String!) @auth(level: USER) {
+  jobPosting_update(
+    id: $id,
+    data: {
+      description: $description
+    }
+  )
+}
+
+query ListAllJobPostings @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  jobPostings {
+    id
+    title
+    companyName
+    location
+  }
+}

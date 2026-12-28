@@ -1,0 +1,35 @@
+.glide {
+  width: 90%;
+  margin: auto;
+  background: #0b2b50;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
+}
+
+.glide__slides {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.glide__slide img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.glide__arrow {
+  background: #008080;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.glide__arrow:hover {
+  background: #006666;
+}

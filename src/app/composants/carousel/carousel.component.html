@@ -1,0 +1,21 @@
+<div class="glide">
+  <!-- Boutons précédent et suivant -->
+  <div class="glide__arrows" data-glide-el="controls">
+    <button class="glide__arrow glide__arrow--left" data-glide-dir="<">⬅</button>
+    <button class="glide__arrow glide__arrow--right" data-glide-dir=">">➡</button>
+  </div>
+
+  <!-- Liste des slides -->
+  <div class="glide__track" data-glide-el="track">
+    <ul class="glide__slides">
+      <li *ngFor="let cv of cvList" class="glide__slide">
+        <img [src]="cv.image" [alt]="cv.name">
+      </li>
+    </ul>
+  </div>
+
+  <!-- Indicateurs -->
+  <div class="glide__bullets" data-glide-el="controls[nav]">
+    <button *ngFor="let cv of cvList; let i = index" class="glide__bullet" [attr.data-glide-dir]="'=' + i"></button>
+  </div>
+</div>

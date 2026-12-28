@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Professionnel</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f0f0;
+        padding: 20px;
+      }
+
+      .cv-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: white;
+        display: flex;
+        min-height: 1100px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Colonne de gauche */
+      .left-column {
+        width: 35%;
+        background-color: #3d4d6f;
+        color: white;
+        padding: 0;
+      }
+
+      .photo-section {
+        width: 100%;
+        height: 250px;
+        background-color: #c8c8c8;
+        overflow: hidden;
+      }
+
+      .photo-section img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .job-title-section {
+        background-color: #5a6b8f;
+        padding: 25px 20px;
+        text-align: left;
+      }
+
+      .job-title {
+        font-size: 16px;
+        font-style: italic;
+        font-weight: 300;
+        letter-spacing: 0.5px;
+      }
+
+      .left-content {
+        padding: 30px 20px;
+      }
+
+      .section-title {
+        font-size: 14px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+      }
+
+      .section {
+        margin-bottom: 30px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .contact-icon {
+        margin-right: 10px;
+        font-size: 12px;
+        min-width: 15px;
+      }
+
+      .competence-item {
+        margin-bottom: 12px;
+        font-size: 12px;
+      }
+
+      .langue-item {
+        margin-bottom: 10px;
+      }
+
+      .langue-name {
+        font-size: 12px;
+        margin-bottom: 3px;
+      }
+
+      .langue-level {
+        font-size: 10px;
+        opacity: 0.8;
+      }
+
+      .interest-text {
+        font-size: 11px;
+        line-height: 1.6;
+        opacity: 0.9;
+      }
+
+      /* Colonne de droite */
+      .right-column {
+        width: 65%;
+        padding: 0;
+      }
+
+      .header {
+        padding: 40px 40px 30px 40px;
+        background-color: white;
+      }
+
+      .name {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #2c3e50;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .profile-title {
+        font-size: 13px;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #3d4d6f;
+        margin-bottom: 10px;
+        letter-spacing: 0.5px;
+      }
+
+      .profile-text {
+        font-size: 11px;
+        line-height: 1.6;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      .right-content {
+        padding: 20px 40px 40px 40px;
+        background-color: #f8f8f8;
+      }
+
+      .right-section {
+        margin-bottom: 30px;
+      }
+
+      .right-section-title {
+        font-size: 13px;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #3d4d6f;
+        margin-bottom: 15px;
+        letter-spacing: 0.5px;
+      }
+
+      .education-item,
+      .experience-item {
+        margin-bottom: 20px;
+      }
+
+      .item-title {
+        font-size: 12px;
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 3px;
+      }
+
+      .item-subtitle {
+        font-size: 11px;
+        color: #555;
+        margin-bottom: 3px;
+        font-style: italic;
+      }
+
+      .item-date {
+        font-size: 10px;
+        color: #888;
+        margin-bottom: 8px;
+      }
+
+      .item-description {
+        font-size: 10px;
+        color: #333;
+        line-height: 1.5;
+        margin-bottom: 5px;
+      }
+
+      .bullet-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .bullet-list li {
+        font-size: 10px;
+        color: #333;
+        margin-bottom: 3px;
+        padding-left: 15px;
+        position: relative;
+      }
+
+      .bullet-list li:before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #3d4d6f;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cv-container">
+      <!-- Colonne de gauche -->
+      <div class="left-column">
+        <div class="photo-section">
+          <!-- Photo placeholder - remplacer par <img src="votre-photo.jpg" alt="Photo"> -->
+        </div>
+
+        <div class="job-title-section">
+          <div class="job-title">Intitulé du poste</div>
+        </div>
+
+        <div class="left-content">
+          <!-- Contact -->
+          <div class="section">
+            <div class="section-title">CONTACT</div>
+            <div class="contact-item">
+              <span class="contact-icon">📞</span>
+              <span>06 06 06 06 06</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <span>Paris, France</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">✉️</span>
+              <span>prenom.nom@email.com</span>
+            </div>
+          </div>
+
+          <!-- Compétences -->
+          <div class="section">
+            <div class="section-title">COMPÉTENCES</div>
+            <div class="competence-item">Compétence 1</div>
+            <div class="competence-item">Compétence 2</div>
+            <div class="competence-item">Compétence 3</div>
+          </div>
+
+          <!-- Langues -->
+          <div class="section">
+            <div class="section-title">LANGUES</div>
+            <div class="langue-item">
+              <div class="langue-name">Français - Langue maternelle</div>
+            </div>
+            <div class="langue-item">
+              <div class="langue-name">Anglais - Niveau avancé</div>
+            </div>
+            <div class="langue-item">
+              <div class="langue-name">Espagnol - Niveau intermédiaire</div>
+            </div>
+          </div>
+
+          <!-- Centres d'intérêt -->
+          <div class="section">
+            <div class="section-title">CENTRES D'INTÉRÊT</div>
+            <p class="interest-text">
+              Équitation, bénévolat dans une association de défense des animaux,
+              voyages, sports collectifs.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne de droite -->
+      <div class="right-column">
+        <div class="header">
+          <h1 class="name">NOM Prénom</h1>
+          <div class="profile-title">PROFIL PROFESSIONNEL</div>
+          <p class="profile-text">
+            Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+          </p>
+          <p class="profile-text">
+            Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+          </p>
+          <p class="profile-text">Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+        </div>
+
+        <div class="right-content">
+          <!-- Formation -->
+          <div class="right-section">
+            <div class="right-section-title">FORMATION</div>
+
+            <div class="education-item">
+              <div class="item-title">Intitulé du diplôme ou études</div>
+              <div class="item-subtitle">Université ou école</div>
+              <div class="item-date">20XX - 20XX</div>
+            </div>
+
+            <div class="education-item">
+              <div class="item-title">Intitulé du diplôme ou études</div>
+              <div class="item-subtitle">Université ou école</div>
+              <div class="item-date">20XX - 20XX</div>
+            </div>
+
+            <div class="education-item">
+              <div class="item-title">Intitulé du diplôme ou études</div>
+              <div class="item-subtitle">Université ou école</div>
+              <div class="item-date">20XX - 20XX</div>
+            </div>
+          </div>
+
+          <!-- Expériences professionnelles -->
+          <div class="right-section">
+            <div class="right-section-title">EXPÉRIENCES PROFESSIONNELLES</div>
+
+            <div class="experience-item">
+              <div class="item-title">Intitulé du poste</div>
+              <div class="item-subtitle">Entreprise</div>
+              <div class="item-date">Sept. 201X - Fév. 20XX</div>
+              <ul class="bullet-list">
+                <li>
+                  Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                </li>
+                <li>
+                  Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                </li>
+                <li>
+                  Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                </li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="item-title">Intitulé du poste</div>
+              <div class="item-subtitle">Entreprise</div>
+              <div class="item-date">Sept. 201X - Fév. 20XX</div>
+              <ul class="bullet-list">
+                <li>
+                  Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                </li>
+                <li>
+                  Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                </li>
+                <li>
+                  Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                </li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="item-title">Intitulé du poste</div>
+              <div class="item-subtitle">Entreprise</div>
+              <div class="item-date">Sept. 201X - Fév. 20XX</div>
+              <ul class="bullet-list">
+                <li>
+                  Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                </li>
+                <li>
+                  Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                </li>
+                <li>
+                  Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

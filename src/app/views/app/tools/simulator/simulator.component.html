@@ -1,0 +1,653 @@
+<div class="page">
+  <!-- ── Header ── -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect
+            x="3"
+            y="2"
+            width="9"
+            height="11"
+            rx="2"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <path
+            d="M7 6h5M7 9h3"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          />
+          <circle
+            cx="14"
+            cy="14"
+            r="4"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <path
+            d="M14 12v2.5l1.5 1"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+      <div>
+        <h2 class="page-title">Simulateur d'entretien</h2>
+        <p class="page-sub">Entraînez-vous avec un feedback IA personnalisé</p>
+      </div>
+    </div>
+    <span class="badge-new">IA Active</span>
+  </div>
+
+  <!-- ── Steps ── -->
+  <div class="steps-bar">
+    <div
+      class="step"
+      [class.active]="currentStep() >= 1"
+      [class.done]="currentStep() > 1"
+    >
+      <div class="step-circle">
+        <svg
+          *ngIf="currentStep() > 1"
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+        >
+          <path
+            d="M2 6l3 3 5-5"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span *ngIf="currentStep() <= 1">1</span>
+      </div>
+      <span class="step-label">CV</span>
+    </div>
+    <div class="step-line" [class.done]="currentStep() > 1"></div>
+    <div
+      class="step"
+      [class.active]="currentStep() >= 2"
+      [class.done]="currentStep() > 2"
+    >
+      <div class="step-circle">
+        <svg
+          *ngIf="currentStep() > 2"
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+        >
+          <path
+            d="M2 6l3 3 5-5"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span *ngIf="currentStep() <= 2">2</span>
+      </div>
+      <span class="step-label">Paramètres</span>
+    </div>
+    <div class="step-line" [class.done]="currentStep() > 2"></div>
+    <div class="step" [class.active]="currentStep() >= 3">
+      <div class="step-circle"><span>3</span></div>
+      <span class="step-label">Simulation</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       STEP 1 — Import CV
+  ══════════════════════════════════════ -->
+  <div class="card" *ngIf="currentStep() === 1">
+    <h3 class="card-title">Importez votre CV</h3>
+    <p class="card-sub">
+      L'IA analysera votre CV pour générer des questions personnalisées
+    </p>
+
+    <div
+      class="upload-zone"
+      [class.has-file]="uploadedFile()"
+      (click)="triggerUpload()"
+      (dragover)="$event.preventDefault()"
+      (drop)="onDrop($event)"
+    >
+      <input
+        #fileInput
+        type="file"
+        accept=".pdf,.doc,.docx"
+        style="display: none"
+        (change)="onFileChange($event)"
+      />
+
+      <!-- Empty state -->
+      <div *ngIf="!uploadedFile()" class="upload-placeholder">
+        <div class="upload-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path
+              d="M14 4v14M8 10l6-6 6 6"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M4 20v2a2 2 0 002 2h16a2 2 0 002-2v-2"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <p class="upload-title">Glissez votre CV ici</p>
+        <p class="upload-hint">
+          ou <span class="upload-link">parcourir vos fichiers</span>
+        </p>
+        <p class="upload-formats">PDF, DOC, DOCX — max 5 Mo</p>
+      </div>
+
+      <!-- File loaded -->
+      <div *ngIf="uploadedFile()" class="upload-success">
+        <div class="file-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path
+              d="M13 2H5a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V7L13 2z"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M13 2v5h5M7 11h8M7 14h5"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div class="file-info">
+          <p class="file-name">{{ uploadedFile()?.name }}</p>
+          <p class="file-size">{{ getFileSize() }}</p>
+        </div>
+        <div class="file-check">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="7" fill="#E8B020" />
+            <path
+              d="M5 8l2.5 2.5L11 5.5"
+              stroke="white"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <div></div>
+      <button
+        class="btn-gold"
+        [disabled]="!uploadedFile()"
+        (click)="nextStep()"
+      >
+        Analyser le CV
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path
+            d="M3 7h8M7 3l4 4-4 4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       STEP 2 — Paramètres
+  ══════════════════════════════════════ -->
+  <div class="card" *ngIf="currentStep() === 2">
+    <h3 class="card-title">Configurez votre simulation</h3>
+    <p class="card-sub">
+      Choisissez le mode et personnalisez l'entretien selon votre poste cible
+    </p>
+
+    <!-- Mode selector -->
+    <div class="mode-selector">
+      <!-- Mode Écrit -->
+      <div
+        class="mode-card"
+        [class.selected]="selectedMode() === 'text'"
+        (click)="setMode('text')"
+      >
+        <div class="mode-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path
+              d="M4 6h14M4 10h10M4 14h12"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div class="mode-title">Mode Écrit</div>
+        <div class="mode-desc">
+          Répondez par écrit avec feedback IA instantané
+        </div>
+        <span class="mode-badge">Classique</span>
+      </div>
+
+      <!-- Mode Audio -->
+      <div
+        class="mode-card"
+        [class.selected]="selectedMode() === 'audio'"
+        (click)="setMode('audio')"
+      >
+        <div class="mode-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path
+              d="M11 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3z"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M5 11a6 6 0 0012 0M11 17v3M8 20h6"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div class="mode-title">Mode Audio</div>
+        <div class="mode-desc">
+          Simulez un vrai entretien oral en temps réel
+        </div>
+        <span class="mode-badge mode-badge--new">Nouveau</span>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Poste cible</label>
+        <input
+          type="text"
+          class="form-input"
+          placeholder="Ex : Développeur Full Stack"
+          [(ngModel)]="jobTitle"
+        />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Secteur</label>
+        <select class="form-input" [(ngModel)]="sector">
+          <option value="">Choisir un secteur</option>
+          <option>Technologie</option>
+          <option>Finance</option>
+          <option>Santé</option>
+          <option>Marketing</option>
+          <option>Éducation</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type d'entretien</label>
+        <div class="toggle-group">
+          <button
+            class="toggle-btn"
+            [class.active]="interviewType() === 'technique'"
+            (click)="setType('technique')"
+          >
+            Technique
+          </button>
+          <button
+            class="toggle-btn"
+            [class.active]="interviewType() === 'rh'"
+            (click)="setType('rh')"
+          >
+            RH
+          </button>
+          <button
+            class="toggle-btn"
+            [class.active]="interviewType() === 'mixte'"
+            (click)="setType('mixte')"
+          >
+            Mixte
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Niveau de difficulté</label>
+        <div class="toggle-group">
+          <button
+            class="toggle-btn"
+            [class.active]="difficulty() === 'junior'"
+            (click)="setDifficulty('junior')"
+          >
+            Junior
+          </button>
+          <button
+            class="toggle-btn"
+            [class.active]="difficulty() === 'mid'"
+            (click)="setDifficulty('mid')"
+          >
+            Mid
+          </button>
+          <button
+            class="toggle-btn"
+            [class.active]="difficulty() === 'senior'"
+            (click)="setDifficulty('senior')"
+          >
+            Senior
+          </button>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Nombre de questions</label>
+        <div class="slider-wrap">
+          <input
+            type="range"
+            min="3"
+            max="15"
+            step="1"
+            class="slider"
+            [(ngModel)]="questionCount"
+          />
+          <span class="slider-val">{{ questionCount }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <button class="btn-ghost" (click)="prevStep()">← Retour</button>
+      <button class="btn-gold" (click)="launchSimulation()">
+        Lancer la simulation
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path
+            d="M3 7h8M7 3l4 4-4 4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       STEP 3 — Simulation (mode écrit)
+  ══════════════════════════════════════ -->
+  <div class="sim-layout" *ngIf="currentStep() === 3">
+    <!-- Question panel -->
+    <div class="card sim-question-card">
+      <div class="sim-meta">
+        <span class="sim-tag" [ngClass]="interviewType()">
+          {{ interviewType() | titlecase }}
+        </span>
+        <span class="sim-progress">
+          Question {{ currentQuestion() + 1 }} / {{ questions.length }}
+        </span>
+      </div>
+      <p class="sim-question">{{ questions[currentQuestion()] }}</p>
+      <div class="sim-progress-bar">
+        <div
+          class="sim-progress-fill"
+          [style.width.%]="((currentQuestion() + 1) / questions.length) * 100"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Answer panel -->
+    <div class="card sim-answer-card">
+      <label class="form-label">Votre réponse</label>
+      <textarea
+        class="answer-textarea"
+        placeholder="Rédigez votre réponse ici…"
+        [(ngModel)]="currentAnswer"
+        rows="6"
+      ></textarea>
+
+      <div class="answer-actions">
+        <div class="answer-tips">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="6" stroke="#C9920A" stroke-width="1.3" />
+            <path
+              d="M7 6v4M7 4.5v.5"
+              stroke="#C9920A"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Utilisez la méthode STAR pour structurer votre réponse</span>
+        </div>
+        <div class="answer-btns">
+          <button
+            class="btn-ghost"
+            (click)="prevQuestion()"
+            [disabled]="currentQuestion() === 0"
+          >
+            ← Précédent
+          </button>
+          <button class="btn-gold" (click)="nextQuestion()">
+            {{
+              currentQuestion() === questions.length - 1
+                ? "Terminer"
+                : "Suivant"
+            }}
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path
+                d="M3 7h8M7 3l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback panel -->
+    <div class="card feedback-card" *ngIf="currentAnswer.length > 20">
+      <div class="feedback-header">
+        <div class="feedback-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.4l-3.7 1.9.7-4.1L2 5.3l4.2-.7L8 1z"
+              fill="#E8B020"
+            />
+          </svg>
+        </div>
+        <span class="feedback-title">Feedback IA</span>
+        <span class="feedback-score">8.2 / 10</span>
+      </div>
+      <p class="feedback-text">
+        Bonne structure de réponse. Pensez à quantifier vos résultats avec des
+        métriques concrètes pour renforcer votre impact. Votre expérience en
+        gestion de projet est bien mise en valeur.
+      </p>
+      <div class="feedback-tags">
+        <span class="ftag good">✓ Structure claire</span>
+        <span class="ftag good">✓ Exemples concrets</span>
+        <span class="ftag warn">⚡ Ajouter des chiffres</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     AUDIO OVERLAY (mode audio)
+══════════════════════════════════════ -->
+<div class="audio-overlay" *ngIf="showAudioOverlay()">
+  <div class="audio-modal">
+    <!-- Status -->
+    <div class="audio-status">
+      <span class="dot-green"></span>
+      ENTRETIEN EN COURS
+    </div>
+
+    <h2 class="audio-title">Simulateur d'Entretien Audio</h2>
+    <p class="audio-timer">{{ formatAudioTime() }} / 15:00</p>
+
+    <!-- Avatar ring -->
+    <div class="avatar-ring">
+      <div class="ring-outer"></div>
+      <div class="ring-mid"></div>
+
+      <!-- Wave bars left -->
+      <div class="wave-side wave-left">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+
+      <!-- Avatar -->
+      <div class="avatar-circle">
+        <div class="avatar-inner">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle
+              cx="24"
+              cy="18"
+              r="10"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M6 42c0-9.941 8.059-18 18-18s18 8.059 18 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div class="speaking-badge">RECRUTEUR PARLE</div>
+      </div>
+
+      <!-- Wave bars right -->
+      <div class="wave-side wave-right">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="audio-controls">
+      <button
+        class="ctrl-btn"
+        [class.muted]="micMuted()"
+        (click)="toggleMic()"
+        title="Microphone"
+      >
+        <!-- Mic on -->
+        <svg
+          *ngIf="!micMuted()"
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          fill="none"
+        >
+          <path
+            d="M9 2a3 3 0 013 3v4a3 3 0 01-6 0V5a3 3 0 013-3z"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <path
+            d="M3 9a6 6 0 0012 0M9 15v2M7 17h4"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <!-- Mic off / muted -->
+        <svg
+          *ngIf="micMuted()"
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          fill="none"
+        >
+          <path
+            d="M2 2l14 14"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M9 2a3 3 0 013 3v2M6.3 6.3A3 3 0 006 8v1a3 3 0 005.6 1.5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M3 9a6 6 0 0010.7 3.7M9 15v2M7 17h4"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <button class="end-btn" (click)="endAudio()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path
+            d="M2 2l12 12M14 2L2 14"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Quitter l'entretien
+      </button>
+
+      <button
+        class="ctrl-btn"
+        [class.muted]="volumeMuted()"
+        (click)="toggleVolume()"
+        title="Volume"
+      >
+        <svg
+          *ngIf="!volumeMuted()"
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          fill="none"
+        >
+          <path
+            d="M3 6.5H6l4-3v11l-4-3H3v-5z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M13 5a5 5 0 010 8"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <svg
+          *ngIf="volumeMuted()"
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          fill="none"
+        >
+          <path
+            d="M3 6.5H6l4-3v11l-4-3H3v-5z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M14 7l-3 3m0-3l3 3"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

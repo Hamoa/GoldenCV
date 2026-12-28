@@ -1,0 +1,20 @@
+<div class="toast-container">
+  <div *ngFor="let toast of toasts" class="toast toast-{{ toast.type }}">
+    <div class="toast-icon" [innerHTML]="getIcon(toast.type)"></div>
+    <div class="toast-content">
+      <div class="toast-title" *ngIf="toast.title">{{ toast.title }}</div>
+      <div class="toast-message">{{ toast.message }}</div>
+    </div>
+    <button class="toast-close" (click)="removeToast(toast.id)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M18 6L6 18M6 6L18 18"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+</div>

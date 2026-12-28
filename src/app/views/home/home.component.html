@@ -1,0 +1,496 @@
+<div style="height: 100%; width: 100%">
+  <app-header></app-header>
+  <section class="hero">
+    <div class="container">
+      <!-- Image Section -->
+      <div class="image-container">
+        <img
+          src="/cv.png"
+          alt="Exemple de CV professionnel"
+          class="profile-img"
+        />
+      </div>
+
+      <!-- Text Section -->
+      <div class="text-container">
+        <h1>Créez votre CV professionnel en ligne gratuitement</h1>
+
+        <ul class="steps">
+          <li>
+            <span>1</span>
+            Sélectionnez un CV parmi tous nos modèles professionnels
+          </li>
+          <li>
+            <span>2</span>
+            Rédigez votre CV grâce à notre outil d'aide au contenu
+          </li>
+          <li>
+            <span>3</span>
+            Téléchargez et envoyez votre CV en ligne
+          </li>
+          <li>
+            <span>4</span>
+            Partagez vos CV et trouvez de l'emploi
+          </li>
+        </ul>
+
+        <!-- Buttons -->
+        <div class="buttons">
+          <app-golden-button
+            [label]="'Créer votre CV'"
+            [width]="'100%'"
+          ></app-golden-button>
+          <app-golden-button
+            [label]="'Améliorer votre CV'"
+            [width]="'100%'"
+          ></app-golden-button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top: 10px">
+    <div class="counter-container">
+      <div class="numbers">
+        <span *ngFor="let digit of displayNumber">{{ digit }}</span>
+      </div>
+      <span class="text">CV créés depuis 2026</span>
+    </div>
+  </section>
+  <section id="how-it-works">
+    <h2>Votre CV en ligne à faire en quelques clics</h2>
+
+    <div class="grid-container">
+      <!-- Card 1 -->
+      <div class="card">
+        <img src="/choose-cv.png" alt="Choisir un CV" />
+        <div>
+          <div class="step-header">
+            <div class="step-number">1</div>
+            <h4>Choisissez votre CV</h4>
+          </div>
+          <p>
+            Choisissez un modèle parmi notre collection de CV et adaptez sa mise
+            en page selon vos préférences !
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <img src="/edit-cv.png" alt="Personnaliser le CV" />
+        <div>
+          <div class="step-header">
+            <div class="step-number">2</div>
+            <h4>Personnalisez votre CV</h4>
+          </div>
+          <p>
+            Complétez chaque section de votre CV en vous aidant de notre contenu
+            pré-rédigé si nécessaire !
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <img src="/download-cv.png" alt="Télécharger le CV" />
+        <div>
+          <div class="step-header">
+            <div class="step-number">3</div>
+            <h4>Téléchargez votre CV</h4>
+          </div>
+          <p>
+            Téléchargez votre CV aux formats PDF, Word, PNG, puis envoyez vos
+            candidatures en toute simplicité !
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section
+    id="models"
+    style="
+      width: 95%;
+      height: 85vh;
+      margin: auto;
+      background: #ccc;
+      padding: 10px;
+      border-radius: 10px;
+      position: relative;
+    "
+  >
+    <app-slider
+      [cvTemplates]="cvTemplates"
+      [title]="'Créez des curriculum vitae à l’infini'"
+      [showArrows]="true"
+      [showIndicators]="true"
+      [itemsPerView]="3"
+      [autoPlay]="true"
+      [autoPlayInterval]="4000"
+      [pauseOnHover]="true"
+    >
+    </app-slider>
+  </section>
+  <!-- <section class="cv-section">
+    <div class="testimonial">
+      <div class="desc-testimonial">
+        <h1>Un CV designer simple à utiliser et intuitif</h1>
+        <p>
+          Notre CV maker a été élaboré pour faciliter et automatiser le plus
+          possible la conception de votre CV. À chaque étape du processus de
+          création, vous bénéficiez d’aide et de conseils avisés pour vous aider
+          à valoriser vos compétences professionnelles et vos expériences de
+          manière cohérente, grâce à une mise en forme originale et attrayante.
+        </p>
+      </div>
+      <div>
+        <div class="testimonial-card card-left">
+          <img src="https://i.pravatar.cc/60?img=10" alt="Schahriyar" />
+          <p class="quote">“Excellent site avec beaucoup de choix...”</p>
+          <p class="author">— Schahriyar</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div>
+        <div class="testimonial-card card-right">
+          <img src="https://i.pravatar.cc/60?img=5" alt="Caroline" />
+          <p class="quote">“MonCVparfait est juste génial”</p>
+          <p class="author">— Caroline</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="desc-testimonial">
+        <h1>Un large choix de CV design</h1>
+        <p>
+          Lorsque vous utilisez notre outil, la première étape consiste à
+          choisir votre CV design parmi un vaste éventail. Simple, original,
+          professionnel, ou encore créatif, à vous de sélectionner le modèle de
+          CV qui vous plaît parmi 35 options en accord avec les attentes des
+          recruteurs. Vous pourrez ensuite personnaliser chaque paramètre, de la
+          police à l’ordre rubrique en passant par l’ordre des rubriques.
+        </p>
+      </div>
+    </div>
+  </section> -->
+  <section style="padding: 10px" id="contact">
+    <div class="contact-container">
+      <div class="contact-wrapper">
+        <!-- Section gauche - Info -->
+        <div class="contact-info">
+          <div class="info-content">
+            <h1 class="info-title">Contactez-nous</h1>
+            <p class="info-subtitle">
+              Nous sommes là pour vous aider. Remplissez le formulaire et notre
+              équipe vous répondra dans les plus brefs délais.
+            </p>
+
+            <div class="contact-items">
+              <div class="contact-item">
+                <div class="item-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="item-text">
+                  <h3>Email</h3>
+                  <p>contactvotre-site.com</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="item-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="item-text">
+                  <h3>Téléphone</h3>
+                  <p>+33 1 23 45 67 89</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="item-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="item-text">
+                  <h3>Adresse</h3>
+                  <p>123 Rue Example, 75001 Paris</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="#" class="social-link" title="Facebook">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="social-link" title="Twitter">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="social-link" title="LinkedIn">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section droite - Formulaire -->
+        <div class="contact-form-section">
+          <form
+            [formGroup]="contactForm"
+            (ngSubmit)="onSubmit()"
+            class="contact-form"
+          >
+            <h2 class="form-title">Envoyez-nous un message</h2>
+
+            <!-- Nom complet -->
+            <div class="form-group">
+              <label for="name" class="form-label">
+                Nom complet <span class="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="name"
+                  formControlName="name"
+                  class="form-input"
+                  [class.error]="isFieldInvalid('name')"
+                  placeholder="Votre nom complet"
+                /><app-app-validators
+                  [show]="isFieldInvalid('name')"
+                  [message]="getErrorMessage('name')"
+                ></app-app-validators>
+              </div>
+
+              <!-- <span class="error-message" *ngIf="isFieldInvalid('name')">
+                {{ getErrorMessage("name") }}
+              </span> -->
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email" class="form-label">
+                Email <span class="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="email"
+                  id="email"
+                  formControlName="email"
+                  class="form-input"
+                  [class.error]="isFieldInvalid('email')"
+                  placeholder="votre@email.com"
+                /><app-app-validators
+                  [show]="isFieldInvalid('email')"
+                  [message]="getErrorMessage('email')"
+                ></app-app-validators>
+              </div>
+
+              <!-- <span class="error-message" *ngIf="isFieldInvalid('email')">
+                {{ getErrorMessage("email") }}
+              </span> -->
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+              <label for="message" class="form-label">
+                Message <span class="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <textarea
+                  id="message"
+                  formControlName="message"
+                  class="form-textarea"
+                  [class.error]="isFieldInvalid('message')"
+                  rows="5"
+                  placeholder="Écrivez votre message ici..."
+                ></textarea>
+                <app-app-validators
+                  [show]="isFieldInvalid('message')"
+                  [message]="getErrorMessage('message')"
+                ></app-app-validators>
+              </div>
+            </div>
+
+            <!-- Bouton Submit -->
+            <button
+              type="submit"
+              class="submit-btn"
+              [disabled]="isSubmitting"
+              [class.loading]="isSubmitting"
+            >
+              <span *ngIf="!isSubmitting" class="btn-content">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                Envoyer le message
+              </span>
+              <span *ngIf="isSubmitting" class="btn-content">
+                <span class="spinner"></span>
+                Envoi en cours...
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <app-footer></app-footer>
+</div>
+
+<!-- Téléphone
+            <div class="form-group">
+              <label for="phone" class="form-label">Téléphone</label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="tel"
+                  id="phone"
+                  formControlName="phone"
+                  class="form-input"
+                  placeholder="+33 1 23 45 67 89"
+                />
+              </div>
+            </div>-->
+
+<!-- Sujet
+            <div class="form-group">
+              <label for="subject" class="form-label">
+                Sujet <span class="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="subject"
+                  formControlName="subject"
+                  class="form-input"
+                  [class.error]="isFieldInvalid('subject')"
+                  placeholder="Objet de votre message"
+                />
+              </div>
+              <span class="error-message" *ngIf="isFieldInvalid('subject')">
+                {{ getErrorMessage("subject") }}
+              </span>
+            </div>-->
+
+<!-- Message de succès
+            <div class="success-message" *ngIf="showSuccessMessage">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span>Message envoyé avec succès !</span>
+            </div>-->
+
+<!-- Message d'erreur
+            <div class="error-alert" *ngIf="showErrorMessage">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span>Une erreur est survenue. Veuillez réessayer.</span>
+            </div>-->

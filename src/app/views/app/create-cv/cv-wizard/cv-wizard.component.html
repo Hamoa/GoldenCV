@@ -1,0 +1,1029 @@
+<app-header [routeName]="'cv-wizard'"></app-header>
+<div class="wizard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="steps-nav">
+      <!-- Step 1: Sélectionner un CV (Complété) -->
+      <div class="step-item completed">
+        <div class="step-number">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M5 13l4 4L19 7"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+        <div class="step-info">
+          <div class="step-title">Sélectionner un CV</div>
+          <div class="step-status">ÉTAPE COMPLÉTÉE</div>
+          <div class="step-note">
+            Si besoin, vous pourrez le changer ultérieurement.
+          </div>
+        </div>
+      </div>
+
+      <div class="step-divider"></div>
+
+      <!-- Step 2: Créer mon CV (Active) -->
+      <div class="step-item active">
+        <div class="step-number">2</div>
+        <div class="step-info">
+          <div class="step-title">Créer mon CV</div>
+          <div class="step-subsections">
+            <div
+              class="subsection"
+              [class.active]="currentSubStep === 'coordonnees'"
+              [class.completed]="isSubStepCompleted('coordonnees')"
+              (click)="goToSubStep('coordonnees')"
+            >
+              <span
+                class="subsection-icon"
+                *ngIf="isSubStepCompleted('coordonnees')"
+                >✓</span
+              >
+              Coordonnées
+            </div>
+            <div
+              class="subsection"
+              [class.active]="currentSubStep === 'experiences'"
+              [class.completed]="isSubStepCompleted('experiences')"
+              (click)="goToSubStep('experiences')"
+            >
+              <span
+                class="subsection-icon"
+                *ngIf="isSubStepCompleted('experiences')"
+                >✓</span
+              >
+              Expériences
+            </div>
+            <div
+              class="subsection"
+              [class.active]="currentSubStep === 'competences'"
+              [class.completed]="isSubStepCompleted('competences')"
+              (click)="goToSubStep('competences')"
+            >
+              <span
+                class="subsection-icon"
+                *ngIf="isSubStepCompleted('competences')"
+                >✓</span
+              >
+              Compétences
+            </div>
+            <div
+              class="subsection"
+              [class.active]="currentSubStep === 'educations'"
+              [class.completed]="isSubStepCompleted('educations')"
+              (click)="goToSubStep('educations')"
+            >
+              <span
+                class="subsection-icon"
+                *ngIf="isSubStepCompleted('educations')"
+                >✓</span
+              >
+              Education
+            </div>
+            <div
+              class="subsection"
+              [class.active]="currentSubStep === 'profil'"
+              [class.completed]="isSubStepCompleted('profil')"
+              (click)="goToSubStep('profil')"
+            >
+              <span class="subsection-icon" *ngIf="isSubStepCompleted('profil')"
+                >✓</span
+              >
+              Profil
+            </div>
+            <div
+              class="subsection"
+              [class.active]="currentSubStep === 'langues'"
+              [class.completed]="isSubStepCompleted('langues')"
+              (click)="goToSubStep('langues')"
+            >
+              <span
+                class="subsection-icon"
+                *ngIf="isSubStepCompleted('langues')"
+                >✓</span
+              >
+              Langues
+            </div>
+            <div
+              class="subsection"
+              [class.active]="currentSubStep === 'interets'"
+              [class.completed]="isSubStepCompleted('interets')"
+              (click)="goToSubStep('interets')"
+            >
+              <span
+                class="subsection-icon"
+                *ngIf="isSubStepCompleted('interets')"
+                >✓</span
+              >
+              Centres d'intérêt
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-divider"></div>
+
+      <!-- Step 3: Finaliser -->
+      <div class="step-item" [class.active]="currentStep === 3">
+        <div class="step-number">3</div>
+        <div class="step-info">
+          <div class="step-title">Finaliser</div>
+          <div class="step-subsections" *ngIf="currentStep === 3">
+            <div class="subsection">Relire et personnaliser</div>
+            <div class="subsection">Télécharger et envoyer</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Coordonnées -->
+    <div class="step-content" *ngIf="currentSubStep === 'coordonnees'">
+      <h1 class="page-title">Indiquez vos coordonnées</h1>
+      <p class="page-description">
+        Il est conseillé d'indiquer votre numéro de téléphone et votre adresse
+        e-mail.
+      </p>
+
+      <form [formGroup]="coordonneesForm" class="cv-form">
+        <div class="form-row">
+          <!-- Photo Upload -->
+          <div
+            class="photo-widget"
+            [hidden]="selectedCvModel.style == 'classic'"
+          >
+            <div class="photo-upload">
+              <div class="photo-preview" *ngIf="!photoUrl">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                </svg>
+              </div>
+              <img
+                *ngIf="photoUrl"
+                [src]="photoUrl"
+                class="photo-image"
+                alt="Photo"
+              />
+              <button type="button" class="btn-upload" (click)="uploadPhoto()">
+                Importer une photo
+              </button>
+            </div>
+            <div class="example-photo-upload">
+              <img
+                src="preview.png"
+                width="160px"
+                height="210px"
+                alt="photo_upload_cv"
+              />
+            </div>
+          </div>
+
+          <!-- Form Fields -->
+          <div class="form-fields">
+            <div class="field-group">
+              <div class="form-field">
+                <label>PRÉNOM</label>
+                <input
+                  type="text"
+                  formControlName="prenom"
+                  placeholder="ex. Alexandra"
+                />
+              </div>
+              <div class="form-field">
+                <label>NOM</label>
+                <input
+                  type="text"
+                  formControlName="nom"
+                  placeholder="ex. Dupont"
+                />
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="form-field form-field-large">
+                <label>TITRE DU CV / INTITULÉ DE POSTE</label>
+                <input
+                  type="text"
+                  formControlName="title"
+                  placeholder="ex. Vendeuse"
+                />
+              </div>
+              <div class="form-field form-field-large">
+                <label>ADRESSE</label>
+                <input
+                  type="text"
+                  formControlName="adresse"
+                  placeholder="ex. 24, rue Cadet"
+                />
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="form-field">
+                <label>CODE POSTAL</label>
+                <input
+                  type="text"
+                  formControlName="codePostal"
+                  placeholder="ex. 75009"
+                />
+              </div>
+              <div class="form-field">
+                <label>VILLE</label>
+                <input
+                  type="text"
+                  formControlName="ville"
+                  placeholder="ex. Paris"
+                />
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="form-field">
+                <label>TÉLÉPHONE</label>
+                <input
+                  type="tel"
+                  formControlName="telephone"
+                  placeholder="ex. 06 12 34 56 78"
+                />
+              </div>
+              <div class="form-field">
+                <label>ADRESSE E-MAIL</label>
+                <input
+                  type="email"
+                  formControlName="email"
+                  placeholder="ex. alexandra.dupont@exemple.fr"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Expériences -->
+    <div class="step-content" *ngIf="currentSubStep === 'experiences'">
+      <h1 class="page-title">Expériences professionnelles</h1>
+      <p class="page-description">
+        Ajoutez vos expériences professionnelles les plus récentes et
+        pertinentes.
+      </p>
+
+      <form [formGroup]="experiencesForm" class="cv-form">
+        <div formArrayName="experiences">
+          <div
+            *ngFor="let exp of experiences.controls; let i = index"
+            [formGroupName]="i"
+            class="experience-block"
+          >
+            <h3>Expérience {{ i + 1 }}</h3>
+            <div class="field-group">
+              <div class="form-field">
+                <label>INTITULÉ DU POSTE</label>
+                <input
+                  type="text"
+                  formControlName="poste"
+                  placeholder="ex. Vendeuse"
+                />
+              </div>
+              <div class="form-field">
+                <label>ENTREPRISE</label>
+                <input
+                  type="text"
+                  formControlName="entreprise"
+                  placeholder="ex. Zara"
+                />
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="form-field">
+                <label>DATE DE DÉBUT</label>
+                <input type="month" formControlName="dateDebut" />
+              </div>
+              <div class="form-field">
+                <label>DATE DE FIN</label>
+                <input type="month" formControlName="dateFin" />
+              </div>
+            </div>
+            <div class="form-field form-field-large">
+              <label>DESCRIPTION</label>
+              <textarea
+                formControlName="description"
+                rows="4"
+                placeholder="Décrivez vos missions et réalisations"
+              ></textarea>
+            </div>
+            <button
+              type="button"
+              class="btn-remove"
+              (click)="removeExperience(i)"
+              *ngIf="experiences.length > 1"
+            >
+              Supprimer cette expérience
+            </button>
+          </div>
+        </div>
+        <button type="button" class="btn-add" (click)="addExperience()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 4v16m8-8H4"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          Ajouter une expérience
+        </button>
+      </form>
+    </div>
+
+    <!-- Compétences -->
+    <div class="step-content" *ngIf="currentSubStep === 'competences'">
+      <h1 class="page-title">Compétences</h1>
+      <p class="page-description">
+        Listez vos compétences professionnelles et techniques.
+      </p>
+
+      <form [formGroup]="competencesForm" class="cv-form">
+        <div formArrayName="competences">
+          <div
+            *ngFor="let comp of competences.controls; let i = index"
+            [formGroupName]="i"
+            class="competence-item"
+          >
+            <div class="form-field">
+              <label>COMPÉTENCE {{ i + 1 }}</label>
+              <input
+                type="text"
+                formControlName="nom"
+                placeholder="ex. Microsoft Office"
+              />
+            </div>
+            <button
+              type="button"
+              class="btn-icon-remove"
+              (click)="removeCompetence(i)"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6 18L18 6M6 6l12 12"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="btn-add" (click)="addCompetence()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 4v16m8-8H4"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          Ajouter une compétence
+        </button>
+      </form>
+    </div>
+
+    <!-- Educations -->
+    <div class="step-content" *ngIf="currentSubStep === 'educations'">
+      <h1 class="page-title">Education</h1>
+      <p class="page-description">Listez vos niveaux d'études.</p>
+
+      <form [formGroup]="educationsForm" class="cv-form">
+        <div formArrayName="educations">
+          <div
+            *ngFor="let edu of educations.controls; let i = index"
+            [formGroupName]="i"
+            class="experience-block"
+          >
+            <h3>Expérience academique {{ i + 1 }}</h3>
+            <div class="field-group">
+              <div class="form-field">
+                <label>ETABLISSEMENT</label>
+                <input
+                  type="text"
+                  formControlName="institution"
+                  placeholder="ex. College"
+                />
+              </div>
+              <div class="form-field">
+                <label>NIVEAU D'ETUDE</label>
+                <input
+                  type="text"
+                  formControlName="level"
+                  placeholder="ex. Master"
+                />
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="form-field">
+                <label>DATE DE DÉBUT</label>
+                <input type="month" formControlName="dateDebut" />
+              </div>
+              <div class="form-field">
+                <label>DATE DE FIN</label>
+                <input type="month" formControlName="dateFin" />
+              </div>
+            </div>
+            <div class="form-field form-field-large">
+              <label>DESCRIPTION</label>
+              <textarea
+                formControlName="description"
+                rows="4"
+                placeholder="Décrivez vos missions et réalisations"
+              ></textarea>
+            </div>
+            <button
+              type="button"
+              class="btn-remove"
+              (click)="removeEducation(i)"
+              *ngIf="educations.length > 1"
+            >
+              Supprimer cette expérience
+            </button>
+          </div>
+        </div>
+        <button type="button" class="btn-add" (click)="addEducation()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 4v16m8-8H4"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          Ajouter une expérience
+        </button>
+      </form>
+    </div>
+
+    <!-- Profil -->
+    <div class="step-content" *ngIf="currentSubStep === 'profil'">
+      <h1 class="page-title">Profil professionnel</h1>
+      <p class="page-description">
+        Rédigez un court résumé de votre parcours et de vos objectifs
+        professionnels.
+      </p>
+
+      <form [formGroup]="profilForm" class="cv-form">
+        <div class="form-field form-field-large">
+          <label>DESCRIPTION DU PROFIL</label>
+          <textarea
+            formControlName="description"
+            rows="8"
+            placeholder="Présentez-vous en quelques lignes..."
+          ></textarea>
+          <small class="field-help">
+            {{ profilForm.get("description")?.value?.length || 0 }} / 500
+            caractères
+          </small>
+        </div>
+      </form>
+    </div>
+
+    <!-- Langues -->
+    <div class="step-content" *ngIf="currentSubStep === 'langues'">
+      <h1 class="page-title">Langues</h1>
+      <p class="page-description">
+        Indiquez les langues que vous parlez et votre niveau.
+      </p>
+
+      <form [formGroup]="languesForm" class="cv-form">
+        <div formArrayName="langues">
+          <div
+            *ngFor="let lang of langues.controls; let i = index"
+            [formGroupName]="i"
+            class="langue-item"
+          >
+            <div class="field-group">
+              <div class="form-field">
+                <label>LANGUE</label>
+                <input
+                  type="text"
+                  formControlName="nom"
+                  placeholder="ex. Anglais"
+                />
+              </div>
+              <div class="form-field">
+                <label>NIVEAU</label>
+                <select formControlName="niveau">
+                  <option value="">Sélectionner</option>
+                  <option value="Débutant">Débutant</option>
+                  <option value="Intermédiaire">Intermédiaire</option>
+                  <option value="Avancé">Avancé</option>
+                  <option value="Courant">Courant</option>
+                  <option value="Langue maternelle">Langue maternelle</option>
+                </select>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn-icon-remove"
+              (click)="removeLangue(i)"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6 18L18 6M6 6l12 12"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="btn-add" (click)="addLangue()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 4v16m8-8H4"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          Ajouter une langue
+        </button>
+      </form>
+    </div>
+
+    <!-- Centres d'intérêt -->
+    <div
+      class="step-content"
+      *ngIf="currentSubStep === 'interets'"
+      [hidden]="currentSubStep === 'interets' && currentStep === 3"
+    >
+      <h1 class="page-title">Centres d'intérêt</h1>
+      <p class="page-description">
+        Partagez vos hobbies et activités personnelles.
+      </p>
+
+      <form [formGroup]="interetsForm" class="cv-form">
+        <div class="hobbies-container">
+          <label class="main-label">VOS CENTRES D'INTÉRÊT</label>
+          <div class="hobbies-grid">
+            <!-- Hobbies disponibles -->
+            <div class="hobbies-box available-box">
+              <h3 class="box-title">
+                <span class="indicator"></span>
+                Hobbies disponibles
+              </h3>
+              <div class="hobbies-list">
+                <button
+                  *ngFor="let hobby of availableHobbies"
+                  type="button"
+                  (click)="addToSelected(hobby)"
+                  class="hobby-tag available"
+                >
+                  {{ hobby }}
+                  <svg
+                    class="icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hobbies sélectionnés -->
+            <div class="hobbies-box selected-box">
+              <h3 class="box-title">
+                <span class="indicator"></span>
+                Hobbies sélectionnés ({{ selectedHobbies.length }})
+              </h3>
+              <div class="hobbies-list">
+                <div
+                  *ngFor="let hobby of selectedHobbies"
+                  class="hobby-tag selected"
+                >
+                  {{ hobby }}
+                  <button
+                    type="button"
+                    (click)="removeFromSelected(hobby)"
+                    class="remove-btn"
+                  >
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <!-- Ajouter un hobby personnalisé -->
+              <div class="custom-hobby-section">
+                <div class="custom-hobby-input-group">
+                  <input
+                    type="text"
+                    [(ngModel)]="customHobby"
+                    [ngModelOptions]="{ standalone: true }"
+                    (keypress)="onKeyPress($event)"
+                    placeholder="Ajouter un hobby personnalisé..."
+                    class="custom-input"
+                  />
+                  <button
+                    type="button"
+                    (click)="addCustomHobby()"
+                    [disabled]="!customHobby.trim()"
+                    class="add-btn"
+                  >
+                    Ajouter
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-text">
+            Cliquez sur un hobby pour le déplacer •
+            {{ selectedHobbies.length }} hobby{{
+              selectedHobbies.length !== 1 ? "s" : ""
+            }}
+            sélectionné{{ selectedHobbies.length !== 1 ? "s" : "" }}
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Step 3: Finaliser -->
+    <div class="step-content" *ngIf="currentStep === 3">
+      <h1 class="page-title">Félicitations ! Votre CV est prêt</h1>
+      <p class="page-description">
+        Relisez votre CV et personnalisez-le avant de le télécharger.
+      </p>
+
+      <div class="finalize-container">
+        <!-- Options de personnalisation -->
+        <div class="customize-section">
+          <h2>Personnaliser votre CV</h2>
+          <div class="customize-options">
+            <div class="option-card" (click)="changeTemplate()">
+              <div class="option-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M9 4.5H5a2 2 0 00-2 2V9M9 4.5h10.5M9 4.5v15M19.5 4.5H19a2 2 0 00-2 2V9m2.5-4.5V19a2 2 0 01-2 2h-.5M3 9h6m-6 0v10.5A2 2 0 005 21.5h4m6-12h6m-6 0V21m6-12v10.5a2 2 0 01-2 2h-4"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3>Changer de modèle</h3>
+              <p>Essayez un autre design pour votre CV</p>
+            </div>
+            <div class="option-card" (click)="changeColors()">
+              <div class="option-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-5a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3>Modifier les couleurs</h3>
+              <p>Personnalisez la palette de votre CV</p>
+            </div>
+            <div class="option-card" (click)="editSections()">
+              <div class="option-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3>Modifier les sections</h3>
+              <p>Retournez modifier vos informations</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Téléchargement -->
+        <div class="download-section">
+          <h2>Télécharger votre CV</h2>
+          <div class="download-cards">
+            <div class="download-card pdf-card">
+              <div class="download-icon">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7 18h10M7 14h10M7 10h4m8 4l-4 4m0 0l-4-4m4 4V3"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3>Format PDF</h3>
+              <p>Idéal pour l'envoi par email et l'impression</p>
+              <button
+                class="btn-download btn-pdf"
+                (click)="onPreviewCvForPdfWord('pdf')"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7 10l5 5 5-5M12 3v12"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                Télécharger PDF
+              </button>
+            </div>
+            <div class="download-card word-card">
+              <div class="download-icon">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3>Format WORD</h3>
+              <p>Facilement modifiable après téléchargement</p>
+              <button
+                class="btn-download btn-word"
+                (click)="onPreviewCvForPdfWord('word')"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7 10l5 5 5-5M12 3v12"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                Télécharger WORD
+              </button>
+            </div>
+          </div>
+
+          <!-- Options d'envoi -->
+          <div class="share-section">
+            <h3>Partager votre CV</h3>
+            <div class="share-buttons">
+              <button class="btn-share" (click)="sendByEmail()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                Envoyer par email
+              </button>
+              <button class="btn-share" (click)="copyLink()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                Copier le lien
+              </button>
+              <button class="btn-share" (click)="saveToCloud()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                Sauvegarder
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conseils -->
+        <div class="tips-section">
+          <h2>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            Conseils pour réussir
+          </h2>
+          <div class="tips-grid">
+            <div class="tip-card">
+              <div class="tip-number">1</div>
+              <h4>Relisez attentivement</h4>
+              <p>
+                Vérifiez l'orthographe et la grammaire avant d'envoyer votre CV
+              </p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-number">2</div>
+              <h4>Adaptez votre CV</h4>
+              <p>Personnalisez votre CV pour chaque offre d'emploi</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-number">3</div>
+              <h4>Restez concis</h4>
+              <p>Un CV efficace tient généralement sur 1 à 2 pages maximum</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-number">4</div>
+              <h4>Mettez en avant vos réalisations</h4>
+              <p>Utilisez des chiffres et des exemples concrets</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── BOUTON ENREGISTRER ──────────────────────────────────────────── -->
+        <!-- Affiché uniquement à l'étape 3, déclenche saveCV() -->
+        <div class="save-cv-section">
+          <button
+            type="button"
+            class="btn-save-cv"
+            (click)="onPreviewCvForPdfWord('save')"
+            [disabled]="loading"
+          >
+            <ng-container *ngIf="!loading">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M5 13l4 4L19 7"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              Enregistrer mon CV
+            </ng-container>
+            <ng-container *ngIf="loading">
+              <span class="btn-spinner"></span>
+              Enregistrement en cours…
+            </ng-container>
+          </button>
+        </div>
+
+        <!-- Success message -->
+        <div class="success-banner" *ngIf="downloadSuccess">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <div>
+            <h4>CV enregistré avec succès !</h4>
+            <p>Votre CV a été sauvegardé et est prêt à être envoyé.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boutons de navigation (étapes 1 & 2) -->
+    <div class="navigation-buttons" *ngIf="currentStep !== 3">
+      <button
+        type="button"
+        class="btn-nav btn-previous"
+        (click)="previousSubStep()"
+        [disabled]="isFirstSubStep()"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M15 18L9 12L15 6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+        Précédent
+      </button>
+      <button type="button" class="btn-nav btn-next" (click)="nextSubStep()">
+        {{ isLastSubStep() ? "Finaliser" : "Suivant" }}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M9 18L15 12L9 6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Boutons de l'étape Finaliser -->
+    <div class="navigation-buttons" *ngIf="currentStep === 3">
+      <button
+        type="button"
+        class="btn-nav btn-previous"
+        (click)="backToEditing()"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M15 18L9 12L15 6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+        Retour à l'édition
+      </button>
+      <button type="button" class="btn-nav btn-next" (click)="createNewCV()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 4v16m8-8H4"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+        Créer un nouveau CV
+      </button>
+    </div>
+  </main>
+
+  <aside class="cv-preview">
+    <app-cv-card
+      [cv]="selectedCvModel"
+      [selectedColor]="selectedCvModel.color"
+      [routeName]="'cv-wizard'"
+      (preview)="onPreviewCV()"
+    >
+    </app-cv-card>
+
+    <app-cv-classic-model-preview
+      class="cv-preview-sub"
+      [isOpen]="isPreviewModalOpen"
+      [cv]="cvData"
+      [routeName]="'cv-wizard'"
+      [action]="actionButton"
+      [typeDownload]="typeDowload"
+      [selectedColor]="selectedCvModel.color"
+      [isDemo]="isDemo"
+      (save)="saveCV()"
+      (close)="onClosePreview()"
+    >
+    </app-cv-classic-model-preview>
+
+    <div class="success-rate">
+      <div class="completion-bar">
+        <div class="completion-label">COMPLÉTION DE VOTRE CV</div>
+        <div class="progress-bar">
+          <div
+            class="progress-fill"
+            [style.width.%]="completionPercentage"
+          ></div>
+        </div>
+        <div class="completion-percentage">{{ completionPercentage }}%</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<app-loader-component
+  [isVisible]="loading"
+  [loaderStyle]="2"
+  [loadingText]="'CHARGEMENT'"
+></app-loader-component>

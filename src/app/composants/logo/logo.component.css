@@ -1,0 +1,23 @@
+h1.golden-logo {
+  font-family: "Arial", sans-serif;
+  font-size: 30px; /* Taille du texte */
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgb(120, 50, 5);
+  text-shadow: 0px 4px 4px rgba(250, 227, 133, 1),
+    /* Brillance */ 3px 6px 5px rgba(110, 80, 20, 0.5),
+    /* Ombre portée */ inset 0px -3px 6px rgba(139, 66, 8, 1); /* Ombre intérieure */
+  background: linear-gradient(
+    160deg,
+    #a54e07,
+    #b47e11,
+    #fef1a2,
+    #bc881b,
+    #a54e07
+  ); /* Dégradé doré */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  border-radius: 10px;
+}

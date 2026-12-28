@@ -1,0 +1,61 @@
+type User @table {
+  firstName: String!
+  lastName: String!
+  email: String!
+  createdAt: Timestamp!
+  professionalHeadline: String
+  bio: String
+  profilePictureUrl: String
+  linkedinUrl: String
+  websiteUrl: String
+}
+
+type Experience @table {
+  user: User!
+  companyName: String!
+  jobTitle: String!
+  startDate: Date!
+  description: String!
+  endDate: Date
+  achievements: String
+}
+
+type Education @table {
+  user: User!
+  institutionName: String!
+  degree: String!
+  fieldOfStudy: String!
+  graduationYear: Int!
+  gradeOrGPA: String
+}
+
+type Skill @table {
+  user: User!
+  name: String!
+  proficiencyLevel: String
+}
+
+type Project @table {
+  user: User!
+  title: String!
+  description: String!
+  startDate: Date!
+  endDate: Date
+  projectUrl: String
+  technologiesUsed: [String]
+  teamSize: Int
+  impact: String
+}
+
+type JobPosting @table {
+  poster: User!
+  title: String!
+  companyName: String!
+  location: String!
+  description: String!
+  responsibilities: String!
+  requirements: String!
+  postedAt: Timestamp!
+  salaryRange: String
+  employmentType: String
+}

@@ -1,0 +1,21 @@
+<button
+  class="custom-button"
+  [type]="type"
+  [ngStyle]="{
+    'background-color': color,
+    'text-color': textColor,
+    color: tcolor,
+    width: width,
+    height: height,
+    'border-radius': radius
+  }"
+  [disabled]="disabled || loading"
+  [class.loading]="loading"
+  (click)="handleClick()"
+>
+  <span class="button-content" [class.hide]="loading">
+    {{ label }}
+  </span>
+
+  <span class="loader" *ngIf="loading"></span>
+</button>

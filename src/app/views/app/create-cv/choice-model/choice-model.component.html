@@ -1,0 +1,199 @@
+<div>
+  <app-header [routeName]="'cv-wizard'"></app-header>
+
+  <!-- Bouton toggle pour mobile -->
+  <button class="filter-toggle" (click)="toggleFilters()">
+    <span *ngIf="!isFiltersOpen">☰ Filtres</span>
+    <span *ngIf="isFiltersOpen">✕ Fermer</span>
+  </button>
+
+  <!-- Overlay pour mobile -->
+  <div
+    class="overlay"
+    [class.active]="isFiltersOpen"
+    (click)="toggleFilters()"
+  ></div>
+
+  <div class="row">
+    <!-- Colonne Filtres -->
+    <div class="col-1" [class.active]="isFiltersOpen">
+      <h4>Filtre</h4>
+      <app-app-button
+        [label]="'Réinitialiser'"
+        [width]="'100px'"
+        [height]="'40px'"
+        [radius]="'100px'"
+        textColor="#808080"
+        (clicked)="resetFilters()"
+      ></app-app-button>
+
+      <div style="margin-bottom: 25px; margin-top: 25px">
+        <h4>Design</h4>
+        <div>
+          <div class="filter-style">
+            <label class="switch">
+              <input
+                type="checkbox"
+                [(ngModel)]="filters.classic"
+                (change)="applyFilters()"
+              />
+              <span class="slider"></span>
+            </label>
+            <div class="space"></div>
+            <p>Classique</p>
+          </div>
+          <div class="filter-style">
+            <label class="switch">
+              <input
+                type="checkbox"
+                [(ngModel)]="filters.modern"
+                (change)="applyFilters()"
+              />
+              <span class="slider"></span>
+            </label>
+            <div class="space"></div>
+            <p>Moderne</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4>Colonnes</h4>
+        <div>
+          <div class="filter-style">
+            <label class="switch">
+              <input
+                type="checkbox"
+                [(ngModel)]="filters.oneColumn"
+                (change)="applyFilters()"
+              />
+              <span class="slider"></span>
+            </label>
+            <div class="space"></div>
+            <p>1 colonne</p>
+          </div>
+          <div class="filter-style">
+            <label class="switch">
+              <input
+                type="checkbox"
+                [(ngModel)]="filters.twoColumns"
+                (change)="applyFilters()"
+              />
+              <span class="slider"></span>
+            </label>
+            <div class="space"></div>
+            <p>2 colonnes</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne Principale -->
+    <div class="col-2">
+      <div>
+        <h1>Choisissez un CV parmi nos suggestions</h1>
+
+        <div class="colors-model">
+          <div class="container">
+            <span class="label">COULEURS</span>
+
+            <div class="color-list">
+              <!-- <div
+                class="color-picker"
+                [ngStyle]="{
+                  background:
+                    selectedColor == ''
+                      ? 'conic-gradient(red, yellow, lime, cyan, blue, magenta, red)'
+                      : selectedColor
+                }"
+                (click)="openColorPicker()"
+                title="Sélectionner une couleur personnalisée"
+              ></div> -->
+              <!-- [style.background-color]="item.color" -->
+              <div
+                *ngFor="let item of cvsColors"
+                class="color-picker"
+                [ngStyle]="{ 'background-color': item.color }"
+                (click)="selectColor(item.color)"
+                title="{{ item.name }}"
+              ></div>
+              <div
+                class="color-picker"
+                style="border: 2px solid #4a4a4a; background: transparent"
+                (click)="selectColor('transparent')"
+                title="Sans couleur"
+              ></div>
+            </div>
+
+            <div class="separatora"></div>
+
+            <div class="photo-toggle">
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  checked
+                  [(ngModel)]="withPhoto"
+                  (change)="applyFilters()"
+                />
+                <span class="slider"></span>
+              </label>
+              <span class="photo-label">CV AVEC PHOTO</span>
+            </div>
+          </div>
+          <input
+            type="color"
+            #colorInput
+            [value]="selectedColor"
+            (input)="changeColor($event)"
+            style="display: none"
+          />
+        </div>
+
+        <div class="separator">
+          <span>{{ getFilterResultText() }}</span>
+        </div>
+
+        <div>
+          <div class="cv">
+            <div class="cv-grid">
+              <!-- Ajoutez vos cartes CV ici -->
+              <div class="cv-card" *ngFor="let cv of filteredCVs">
+                <!-- Contenu de la carte CV-->
+                <app-cv-card
+                  [cv]="cv"
+                  [selectedColor]="selectedColor"
+                  (preview)="onPreviewCV(cv)"
+                  (use)="onUseCv(cv)"
+                >
+                </app-cv-card>
+
+                <!-- Modal d'aperçu -->
+                <app-cv-classic-model-preview
+                  [isOpen]="isPreviewModalOpen"
+                  [cv]="selectedCV"
+                  [selectedColor]="selectedColor"
+                  (use)="onUseCv(selectedCV)"
+                  (close)="onClosePreview()"
+                >
+                </app-cv-classic-model-preview>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- <app-cv-card
+                  [externalData]="cvDataFromForm"
+                  [selectedColor]="selectedsColor"
+                  [withPhoto]="withPhotos"
+                  (templateSelected)="onTemplateSelected($event)"
+                >
+                </app-cv-card>-->
+<!-- <app-cv-card
+                  [cv]="cv"
+                  [selectedColor]="selectedColor"
+                  (use)="navigateToWizardCV()"
+                >
+                </app-cv-card> -->

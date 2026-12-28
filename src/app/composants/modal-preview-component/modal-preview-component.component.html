@@ -1,0 +1,75 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onClose()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Header Modal -->
+    <div class="modal-header">
+      <h2>Aperçu du CV</h2>
+      <button class="btn-close" (click)="onClose()">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <ng-content></ng-content>
+    </div>
+
+    <!-- Footer Modal && typeDownload == 'pdf'&& typeDownload == 'word'-->
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="onClose()">Fermer</button>
+      <button
+        *ngIf="routeName === 'cv-wizard' && action === 'save'"
+        class="btn-use"
+        [hidden]="isDemo == true"
+        style="background: #198754"
+        (click)="onSaveCv()"
+      >
+        Sauvegarder PDF
+      </button>
+      <button
+        *ngIf="routeName === 'cv-wizard' && action === 'pdf'"
+        class="btn-use"
+        [hidden]="isDemo == true"
+        style="background: #dc3545"
+        (click)="onDownloadPDF()"
+      >
+        Télécharger PDF
+      </button>
+      <button
+        *ngIf="routeName === 'cv-wizard' && action === 'word'"
+        class="btn-use"
+        [hidden]="isDemo == true"
+        (click)="enCourDeDev()"
+        style="background: #2b579a"
+      >
+        Télécharger WORD
+      </button>
+      <button
+        *ngIf="routeName !== 'cv-wizard'"
+        class="btn-use"
+        [style.background-color]="selectedColor || cv?.color"
+        (click)="onUse()"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        Utiliser ce modèle
+      </button>
+    </div>
+  </div>
+</div>

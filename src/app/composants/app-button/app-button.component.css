@@ -1,0 +1,64 @@
+button {
+  position: relative;
+  width: fit-content;
+  min-width: 100px;
+  height: 45px;
+  padding: 8px;
+  border: 2.5px solid #e0e1e4;
+  box-shadow: 0px 0px 20px -20px;
+  cursor: pointer;
+  background-color: white;
+  transition: all 0.2s ease-in-out 0ms;
+  user-select: none;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  text-align: center;
+  justify-content: center;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+button:hover:not(:disabled) {
+  background-color: #dad9d9;
+  border-color: goldenrod;
+  box-shadow: 0px 0px 20px -18px;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+button.loading {
+  cursor: wait;
+}
+
+.button-content {
+  transition: opacity 0.2s ease;
+}
+
+.button-content.hide {
+  opacity: 0;
+}
+
+/* Loader spinner moderne */
+.loader {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

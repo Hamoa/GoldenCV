@@ -1,0 +1,28 @@
+<div class="loader-container" *ngIf="isVisible">
+  <!-- Style 1: Spinner circulaire simple -->
+  <div class="spinner-circle" *ngIf="loaderStyle === 1"></div>
+
+  <!-- Style 2: Points qui tournent -->
+  <div class="dots-spinner" *ngIf="loaderStyle === 2">
+    <div class="dot-spin" *ngFor="let dot of [1, 2, 3, 4, 5, 6, 7, 8]"></div>
+  </div>
+
+  <!-- Style 3: Double cercle -->
+  <div class="double-circle" *ngIf="loaderStyle === 3">
+    <div class="circle-outer"></div>
+    <div class="circle-inner"></div>
+  </div>
+
+  <!-- Style 4: Pulse ring -->
+  <div class="pulse-ring" *ngIf="loaderStyle === 4">
+    <div class="ring" *ngFor="let ring of [1, 2, 3]"></div>
+  </div>
+
+  <!-- Style 5: Bouncing bars -->
+  <div class="bouncing-bars" *ngIf="loaderStyle === 5">
+    <div class="bar" *ngFor="let bar of [1, 2, 3, 4]"></div>
+  </div>
+
+  <!-- Loading Text -->
+  <div class="loading-text">{{ loadingText }}</div>
+</div>

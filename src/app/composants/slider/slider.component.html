@@ -1,0 +1,249 @@
+<div class="cv-slider-container">
+  <div class="slider-header">
+    <h1 class="slider-title">{{ title }}</h1>
+    <!-- <p class="slider-subtitle" *ngIf="subtitle">{{ subtitle }}</p> -->
+  </div>
+
+  <div class="slider-wrapper">
+    <!-- Flèche gauche -->
+    <button
+      class="nav-arrow nav-left"
+      (click)="scrollLeft()"
+      [disabled]="isAtStart"
+      *ngIf="showArrows"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M15 18L9 12L15 6"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
+
+    <!-- Track des CV -->
+    <div
+      class="cv-track"
+      #trackElement
+      (scroll)="onScroll()"
+      (mouseenter)="pauseAutoPlay()"
+      (mouseleave)="resumeAutoPlay()"
+    >
+      <div
+        class="cv-card"
+        *ngFor="let cv of cvTemplates"
+        (mouseenter)="onCardHover(cv)"
+        (mouseleave)="onCardLeave()"
+      >
+        <!-- Image du CV -->
+        <div class="cv-image-container" (click)="openPreview(cv)">
+          <img
+            [src]="cv.image"
+            [alt]="cv.name"
+            class="cv-image"
+            loading="lazy"
+          />
+
+          <!-- Badge catégorie -->
+          <div class="cv-badge">{{ cv.category }}</div>
+
+          <!-- Overlay -->
+          <div class="cv-overlay">
+            <div class="overlay-content">
+              <div class="overlay-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                  <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" fill="white" />
+                  <path
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                    stroke="white"
+                    strokeWidth="2"
+                  />
+                </svg>
+              </div>
+              <span class="overlay-text">Voir l'aperçu</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info du CV -->
+        <div class="cv-info">
+          <h3 class="cv-name">{{ cv.name }}</h3>
+
+          <!-- Boutons d'action
+          <div class="cv-actions">
+            <button
+              class="btn-action btn-pdf"
+              (click)="downloadCV(cv, 'pdf')"
+              title="Télécharger en PDF"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 10l5 5 5-5M12 3v12"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              PDF
+            </button>
+
+            <button
+              class="btn-action btn-word"
+              (click)="downloadCV(cv, 'word')"
+              title="Télécharger en WORD"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 10l5 5 5-5M12 3v12"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              WORD
+            </button>
+          </div>
+        </div>
+      </div>-->
+        </div>
+
+        <!-- Flèche droite -->
+        <button
+          class="nav-arrow nav-right"
+          (click)="scrollRight()"
+          [disabled]="isAtEnd"
+          *ngIf="showArrows"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M9 18L15 12L9 6"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Indicateurs -->
+      <div
+        class="scroll-indicators"
+        *ngIf="showIndicators && cvTemplates.length > itemsPerView"
+      >
+        <div
+          class="indicator"
+          *ngFor="let item of getIndicators(); let i = index"
+          [class.active]="i === currentPage"
+          (click)="scrollToPage(i)"
+        ></div>
+      </div>
+
+      <!-- Contrôles AutoPlay
+      <div class="autoplay-controls" *ngIf="autoPlay">
+        <button
+          class="autoplay-btn"
+          (click)="toggleAutoPlay()"
+          [title]="isAutoPlaying ? 'Pause' : 'Play'"
+        >
+          <svg
+            *ngIf="!isAutoPlaying"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg
+            *ngIf="isAutoPlaying"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+          </svg>
+        </button>
+        <span class="autoplay-text">{{
+          isAutoPlaying ? "Lecture auto" : "En pause"
+        }}</span>
+      </div>-->
+    </div>
+
+    <!-- Modal d'aperçu -->
+    <div
+      class="preview-modal"
+      *ngIf="selectedCV"
+      (click)="closePreview()"
+      [@fadeIn]
+    >
+      <div class="modal-content" (click)="$event.stopPropagation()" [@slideUp]>
+        <button class="modal-close" (click)="closePreview()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M18 6L6 18M6 6l12 12"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
+        <img
+          [src]="selectedCV.image"
+          [alt]="selectedCV.name"
+          class="modal-image"
+        />
+
+        <div class="modal-info">
+          <h2 class="modal-title">{{ selectedCV.name }}</h2>
+          <span class="modal-category">{{ selectedCV.category }}</span>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            class="modal-btn modal-btn-primary"
+            (click)="useTemplate(selectedCV)"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 13l4 4L19 7"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            Utiliser ce modèle
+          </button>
+          <button
+            class="modal-btn modal-btn-secondary"
+            (click)="downloadCV(selectedCV, 'pdf')"
+          >
+            Télécharger PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<aside class="sidebar" [class.collapsed]="collapsed()">
+  <!-- Main Nav -->
+  <nav class="sidebar-nav">
+    <!-- Tools -->
+    <p class="nav-label" *ngIf="!collapsed()" style="margin-top: 8px">
+      Outils IA
+    </p>
+
+    <a
+      *ngFor="let item of toolsNav"
+      class="nav-item feature-item"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [title]="item.label"
+    >
+      <span class="feature-icon-wrap" [innerHTML]="getIcon(item.icon)"></span>
+      <div class="feature-text" *ngIf="!collapsed()">
+        <span class="nav-text">{{ item.label }}</span>
+        <span class="feature-sub">{{ item.featureSub }}</span>
+      </div>
+      <span class="new-badge" *ngIf="item.badgeType === 'new' && !collapsed()"
+        >Nouveau</span
+      >
+    </a>
+  </nav>
+
+  <!-- Footer -->
+  <div class="sidebar-footer">
+    <button class="footer-btn" [title]="'Déconnexion'">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path
+          d="M6 2H2.5A1.5 1.5 0 001 3.5v8A1.5 1.5 0 002.5 13H6M10 10l3-3-3-3M13 7.5H5.5"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span *ngIf="!collapsed()">Déconnexion</span>
+    </button>
+  </div>
+</aside>

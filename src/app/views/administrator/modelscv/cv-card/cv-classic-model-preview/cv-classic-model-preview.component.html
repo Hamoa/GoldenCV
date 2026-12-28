@@ -1,0 +1,324 @@
+<app-modal-preview-component
+  [isOpen]="isOpen"
+  (close)="close.emit()"
+  (use)="use.emit()"
+  [selectedColor]="selectedColor"
+  [cv]="cv"
+  (download)="downloadPDF()"
+  (save)="saveCv()"
+  [routeName]="routeName"
+  [action]="action"
+  [isDemo]="isDemo"
+>
+  <!-- CV Preview Full Size -->
+  <div class="cv-preview-full" id="cv-preview-full">
+    <!-- Boucle sur chaque page -->
+    <div
+      class="cv-page-full cv-classic"
+      *ngFor="let page of pages; let pageIndex = index"
+      [class.page-break]="pageIndex > 0"
+    >
+      <!-- ── Header (uniquement page 1) ── -->
+      <div
+        *ngIf="hasSection(page, 'header')"
+        class="cv-header"
+        [style.border-color]="selectedColor || cv?.theme?.color || cv?.color"
+      >
+        <h1 class="cv-name">
+          {{
+            cv?.name ||
+              (cv?.profile?.firstname || "") +
+                " " +
+                (cv?.profile?.lastname || "") ||
+              "JEAN DUPONT"
+          }}
+        </h1>
+        <p class="cv-title">
+          {{ cv?.profile?.jobTitle || cv?.title || "Développeur Full Stack" }}
+        </p>
+      </div>
+
+      <!-- ── Body ── -->
+      <div class="cv-body">
+        <!-- Profil Professionnel (uniquement page 1) -->
+        <div class="cv-section" *ngIf="hasSection(page, 'profile')">
+          <h3
+            class="section-title"
+            [style.color]="selectedColor || cv?.theme?.color || cv?.color"
+          >
+            PROFIL PROFESSIONNEL
+          </h3>
+          <div
+            class="section-divider"
+            [style.background-color]="
+              selectedColor || cv?.theme?.color || cv?.color
+            "
+          ></div>
+          <p class="profile-text">
+            {{
+              cv?.profile?.description ||
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            }}
+          </p>
+        </div>
+
+        <!-- Expériences Professionnelles -->
+        <div class="cv-section" *ngIf="hasSection(page, 'experiences')">
+          <h3
+            class="section-title"
+            [style.color]="selectedColor || cv?.theme?.color || cv?.color"
+          >
+            EXPÉRIENCES PROFESSIONNELLES
+          </h3>
+          <div
+            class="section-divider"
+            [style.background-color]="
+              selectedColor || cv?.theme?.color || cv?.color
+            "
+          ></div>
+
+          <div
+            class="experience-item"
+            *ngFor="let exp of getPageExperiences(page)"
+          >
+            <div class="exp-header">
+              <div class="exp-left">
+                <h4 class="exp-position">{{ exp.position }}</h4>
+                <p class="exp-company">{{ exp.company }}</p>
+              </div>
+              <div
+                class="exp-date"
+                [style.color]="selectedColor || cv?.theme?.color || cv?.color"
+              >
+                {{ exp.startDate }} - {{ exp.endDate }}
+              </div>
+            </div>
+            <ul class="exp-description">
+              <li *ngFor="let desc of exp.description">{{ desc }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Compétences -->
+        <div class="cv-section" *ngIf="hasSection(page, 'skills')">
+          <h3
+            class="section-title"
+            [style.color]="selectedColor || cv?.theme?.color || cv?.color"
+          >
+            COMPÉTENCES
+          </h3>
+          <div
+            class="section-divider"
+            [style.background-color]="
+              selectedColor || cv?.theme?.color || cv?.color
+            "
+          ></div>
+          <div class="list-skill">
+            <div
+              *ngFor="let skill of getPageSkills(page)"
+              class="skill-item"
+              [style.background-color]="
+                hexToRgba(selectedColor || cv?.theme?.color || cv?.color, 0.3)
+              "
+            >
+              <p
+                class="skill-text"
+                [style.color]="selectedColor || cv?.theme?.color || cv?.color"
+              >
+                {{ skill }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Éducation -->
+        <div class="cv-section" *ngIf="hasSection(page, 'education')">
+          <h3
+            class="section-title"
+            [style.color]="selectedColor || cv?.theme?.color || cv?.color"
+          >
+            ÉDUCATION
+          </h3>
+          <div
+            class="section-divider"
+            [style.background-color]="
+              selectedColor || cv?.theme?.color || cv?.color
+            "
+          ></div>
+
+          <div
+            class="education-item"
+            *ngFor="let edu of getPageEducation(page)"
+          >
+            <div class="edu-header">
+              <div class="edu-left">
+                <h4 class="edu-degree">{{ edu.degree }}</h4>
+                <p class="edu-school">{{ edu.school }}</p>
+              </div>
+              <div
+                class="edu-date"
+                [style.color]="selectedColor || cv?.theme?.color || cv?.color"
+              >
+                {{ edu.startDate }} - {{ edu.endDate }}
+              </div>
+            </div>
+            <p class="edu-description" *ngIf="edu.description">
+              {{ edu.description }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Langues (pleine largeur, hors two-columns) -->
+        <div class="cv-section" *ngIf="hasSection(page, 'languages')">
+          <h3
+            class="section-title"
+            [style.color]="selectedColor || cv?.theme?.color || cv?.color"
+          >
+            LANGUES
+          </h3>
+          <div
+            class="section-divider"
+            [style.background-color]="
+              selectedColor || cv?.theme?.color || cv?.color
+            "
+          ></div>
+
+          <div class="languages-list">
+            <div
+              class="language-item"
+              *ngFor="let lang of getPageLanguages(page)"
+            >
+              <span
+                class="language-bullet"
+                [style.background-color]="
+                  selectedColor || cv?.theme?.color || cv?.color
+                "
+              ></span>
+              <div class="spacer-bullet"></div>
+              <span>{{ lang.name }} - {{ lang.level }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Coordonnées & Loisirs (2 colonnes) ── -->
+
+        <!-- Colonne gauche : Coordonnées -->
+        <div class="cv-section" *ngIf="hasSection(page, 'contact')">
+          <h3
+            class="section-title"
+            [style.color]="selectedColor || cv?.theme?.color || cv?.color"
+          >
+            COORDONNÉES
+          </h3>
+          <div
+            class="section-divider"
+            [style.background-color]="
+              selectedColor || cv?.theme?.color || cv?.color
+            "
+          ></div>
+
+          <div class="contact-list">
+            <div class="contact-item" *ngIf="getContact().phone">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                ></path>
+              </svg>
+              <span>{{ getContact().phone }}</span>
+            </div>
+
+            <div class="contact-item" *ngIf="getContact().email">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                ></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>{{ getContact().email }}</span>
+            </div>
+
+            <div class="contact-item" *ngIf="getContact().address">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>{{ getContact().address }}</span>
+            </div>
+
+            <div class="contact-item" *ngIf="getContact().linkedin">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                ></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>{{ getContact().linkedin }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Loisirs -->
+        <div class="cv-section" *ngIf="hasSection(page, 'hobbies')">
+          <h3
+            class="section-title"
+            [style.color]="selectedColor || cv?.theme?.color || cv?.color"
+          >
+            LOISIRS
+          </h3>
+          <div
+            class="section-divider"
+            [style.background-color]="
+              selectedColor || cv?.theme?.color || cv?.color
+            "
+          ></div>
+
+          <div class="hobbies-list">
+            <div class="hobby-item" *ngFor="let hobby of getPageHobbies(page)">
+              <span
+                class="hobby-bullet"
+                [style.background-color]="
+                  selectedColor || cv?.theme?.color || cv?.color
+                "
+              ></span>
+              <span>{{ hobby }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- fin two-columns -->
+
+      <!-- fin cv-body -->
+    </div>
+    <!-- fin cv-page-full -->
+  </div>
+  <!-- fin cv-preview-full -->
+</app-modal-preview-component>

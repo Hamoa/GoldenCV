@@ -1,0 +1,345 @@
+.cv-card {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.cv-card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  transform: translateY(-6px);
+}
+
+/* Badge */
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  z-index: 10;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge.classic {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+/* Preview Container */
+.cv-preview {
+  aspect-ratio: 1 / 1.414;
+  background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+  padding: 20px;
+}
+
+.cv-page {
+  width: 100%;
+  height: 100%;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* ========== CV CLASSIQUE ========== */
+.cv-classic {
+  font-size: 5px;
+  font-family: "Georgia", serif;
+  padding: 12px;
+}
+
+/* Header */
+.cv-header {
+  text-align: center;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid;
+}
+
+.cv-name {
+  margin: 0 0 2px 0;
+  font-size: 9px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 1px;
+  font-family: "Georgia", serif;
+}
+
+.cv-title {
+  margin: 0;
+  font-size: 5.5px;
+  color: #666;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Body */
+.cv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Section */
+.cv-section {
+  margin-bottom: 4px;
+}
+
+.section-title {
+  margin: 0 0 2px 0;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-family: "Arial", sans-serif;
+}
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 4px;
+}
+
+/* Profil */
+.profile-text {
+  margin: 0;
+  font-size: 4.5px;
+  line-height: 1.5;
+  color: #444;
+  text-align: justify;
+}
+
+/* Expériences */
+.experience-item {
+  margin-bottom: 5px;
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2px;
+  gap: 4px;
+}
+
+.exp-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.exp-position {
+  margin: 0 0 1px 0;
+  font-size: 5px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.exp-company {
+  margin: 0;
+  font-size: 4.5px;
+  color: #666;
+  font-style: italic;
+}
+
+.exp-date {
+  flex-shrink: 0;
+  font-size: 4.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.exp-description {
+  margin: 0;
+  padding-left: 8px;
+  list-style-type: disc;
+}
+
+.exp-description li {
+  font-size: 4px;
+  line-height: 1.4;
+  color: #444;
+  margin-bottom: 1px;
+}
+
+/* Éducation */
+.education-item {
+  margin-bottom: 4px;
+}
+
+.edu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5px;
+  gap: 4px;
+}
+
+.edu-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.edu-degree {
+  margin: 0 0 1px 0;
+  font-size: 5px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.edu-school {
+  margin: 0;
+  font-size: 4.5px;
+  color: #666;
+  font-style: italic;
+}
+
+.edu-date {
+  flex-shrink: 0;
+  font-size: 4.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.edu-description {
+  margin: 0;
+  font-size: 4px;
+  line-height: 1.4;
+  color: #444;
+}
+
+/* Two Columns Section */
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* Coordonnées */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 4px;
+  color: #444;
+}
+
+.contact-item svg {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  stroke: currentColor;
+}
+
+.contact-item span {
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+/* Loisirs */
+.hobbies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hobby-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 4.5px;
+  color: #444;
+}
+
+.hobby-bullet {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ========== OVERLAY ========== */
+.cv-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(102, 126, 234, 0.95),
+    rgba(118, 75, 162, 0.95)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.cv-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cv-overlay button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  min-width: 140px;
+  justify-content: center;
+}
+
+.btn-preview {
+  background: white;
+  color: #111827;
+}
+
+.btn-preview:hover {
+  background: #f9fafb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.btn-use {
+  color: white;
+}
+
+.btn-use:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+  .cv-preview {
+    padding: 12px;
+  }
+
+  .badge {
+    top: 8px;
+    right: 8px;
+    font-size: 8px;
+    padding: 4px 10px;
+  }
+}
