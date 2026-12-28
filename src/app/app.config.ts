@@ -25,31 +25,20 @@ export const appConfig: ApplicationConfig = {
     }),
     // provideFirebaseApp(() =>
     //   initializeApp({
-    //     projectId: 'goldencv-2f20a',
-    //     appId: '1:196305658692:web:3ac118386260aab1c3ed11',
-    //     storageBucket: 'goldencv-2f20a.firebasestorage.app',
-    //     apiKey: 'AIzaSyCYw9bf5AK6QicR3t25MBptYxL7A_mm7kI',
-    //     authDomain: 'goldencv-2f20a.firebaseapp.com',
-    //     messagingSenderId: '196305658692',
-    //     measurementId: 'G-FTHY0YJCDG',
-    //     // projectNumber: '196305658692',
-    //     // version: '2',
+    //     projectId: '',
+    //     appId: '',
+    //     storageBucket: '',
+    //     apiKey: '',
+    //     authDomain: '',
+    //     messagingSenderId: '',
+    //     measurementId: '',
+    //     // projectNumber: '',
+    //     // version: '',
     //   })
     // ),
     // provideAuth(() => getAuth()),
 
-    //provideAnimationsAsync(),
-    provideFirebaseApp(() =>
-      initializeApp({
-        projectId: 'goldencv-2f20a',
-        appId: '1:196305658692:web:3ac118386260aab1c3ed11',
-        storageBucket: 'goldencv-2f20a.firebasestorage.app',
-        apiKey: 'AIzaSyCYw9bf5AK6QicR3t25MBptYxL7A_mm7kI',
-        authDomain: 'goldencv-2f20a.firebaseapp.com',
-        messagingSenderId: '196305658692',
-        measurementId: 'G-FTHY0YJCDG',
-      })
-    ),
+
     provideAuth(() => getAuth()),
   ],
 };
